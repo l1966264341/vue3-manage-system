@@ -17,6 +17,12 @@ const counterStore = useCounterStore()
 </script>
 
 <template>
+  <!--  -->
+  <hr />
+  <hr />
+  <router-view></router-view>
+  <hr />
+  <hr />
   <!-- 路由测试 -->
   <button @click="fnRoutePush">hehe</button>
   <button @click="$router.push('/hello')">hello</button>
