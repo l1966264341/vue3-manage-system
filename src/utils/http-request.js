@@ -1,6 +1,8 @@
 import axios from 'axios'
 import { useUserStore } from '@/stores'
 import { ElMessage } from 'element-plus'
+import router from '@/router'
+
 const baseURL = 'http://big-event-vue-api-t.itheima.net'
 
 // 创建axios实例
@@ -36,6 +38,11 @@ httpInstance.interceptors.response.use(
   },
   (err) => {
     // TODO 5. 处理401错误
+    // 错误的特殊情况
+    if (err.response?.status === 401) {
+      router.push('/login')
+    }
+    // 错误的默认情况
     ElMessage.error(err.response.message || '服务异常')
     return Promise.reject(err)
   },
