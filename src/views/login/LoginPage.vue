@@ -2,24 +2,83 @@
 import { User, Lock } from '@element-plus/icons-vue'
 import { ref } from 'vue'
 const isRegister = ref(true)
+
+// 注册页面基本校验
+const formModel = ref({
+  username: '',
+  password: '',
+  repassword: '',
+})
+// 校验规则
+const rules = {
+  username: [
+    // 非空校验
+    { required: true, message: '用户名不能为空', trigger: 'blur' },
+    // 长度校验
+    { min: 5, max: 10, message: '长度控制在5-10范围内', trigger: 'blur' },
+  ],
+  password: [
+    // 非空
+    { required: true, message: '密码不能为空', trigger: 'blur' },
+    // 正则校验：长度为6-15的非空字符串   \S 非空字符
+    { pattern: /^\S{6,15}$/, message: '必须为长度为6-15的非空字符串', trigger: 'blur' },
+  ],
+  repassword: [
+    // 自定义校验  确认密码
+    {
+      validator: (rule, value, callback) => {
+        if (value !== formModel.value.password) {
+          callback(new Error('两次输入的密码不一致'))
+        } else {
+          callback()
+        }
+      },
+      trigger: 'blur',
+    },
+  ],
+}
 </script>
 
 <template>
   <el-row class="login-page">
     <el-col :span="12" class="bg"></el-col>
     <el-col :span="6" :offset="3" class="form">
-      <el-form ref="form" size="large" autocomplete="off" v-if="isRegister">
+      <el-form
+        :model="formModel"
+        :rules="rules"
+        ref="form"
+        size="large"
+        autocomplete="off"
+        v-if="isRegister"
+      >
         <el-form-item>
           <h1>注册</h1>
         </el-form-item>
-        <el-form-item>
-          <el-input :prefix-icon="User" placeholder="请输入用户名"></el-input>
+        <!-- 用户名 -->
+        <el-form-item prop="username">
+          <el-input
+            v-model="formModel.username"
+            :prefix-icon="User"
+            placeholder="请输入用户名"
+          ></el-input>
         </el-form-item>
-        <el-form-item>
-          <el-input :prefix-icon="Lock" type="password" placeholder="请输入密码"></el-input>
+        <!-- 密码 -->
+        <el-form-item prop="password">
+          <el-input
+            v-model="formModel.password"
+            :prefix-icon="Lock"
+            type="password"
+            placeholder="请输入密码"
+          ></el-input>
         </el-form-item>
-        <el-form-item>
-          <el-input :prefix-icon="Lock" type="password" placeholder="请输入再次密码"></el-input>
+        <!-- 确认密码 -->
+        <el-form-item prop="repassword">
+          <el-input
+            v-model="formModel.repassword"
+            :prefix-icon="Lock"
+            type="password"
+            placeholder="请输入再次密码"
+          ></el-input>
         </el-form-item>
         <el-form-item>
           <el-button class="button" type="primary" auto-insert-space> 注册 </el-button>
