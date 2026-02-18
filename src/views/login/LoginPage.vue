@@ -1,6 +1,7 @@
 <script setup>
 import { User, Lock } from '@element-plus/icons-vue'
 import { ref } from 'vue'
+import { userRegisterService } from '@/api/user'
 const isRegister = ref(true)
 
 // 注册页面基本校验
@@ -36,6 +37,15 @@ const rules = {
       trigger: 'blur',
     },
   ],
+}
+// 注册前预校验
+const form = ref()
+const validateBeforeRegister = async () => {
+  await form.value.validate()
+  await userRegisterService(formModel.value)
+  // alert('注册成功')
+  ElMessage.success('注册成功')
+  isRegister.value = false
 }
 </script>
 
@@ -81,7 +91,14 @@ const rules = {
           ></el-input>
         </el-form-item>
         <el-form-item>
-          <el-button class="button" type="primary" auto-insert-space> 注册 </el-button>
+          <el-button
+            @click="validateBeforeRegister"
+            class="button"
+            type="primary"
+            auto-insert-space
+          >
+            注册
+          </el-button>
         </el-form-item>
         <el-form-item class="flex">
           <el-link type="info" :underline="false" @click="isRegister = false"> ← 返回 </el-link>
