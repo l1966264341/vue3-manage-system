@@ -1,15 +1,19 @@
 <script setup>
 import { User, Lock } from '@element-plus/icons-vue'
-import { ref } from 'vue'
-import { userRegisterService } from '@/api/user'
-const isRegister = ref(true)
+import { ref, watch } from 'vue'
+import { userRegisterService, userLoginService } from '@/api/user'
+import { useUserStore } from '@/stores'
+import router from '@/router'
+const isRegister = ref(false)
 
-// 注册页面基本校验
+// 注册登录页面基本校验
 const formModel = ref({
   username: '',
   password: '',
   repassword: '',
 })
+// 获取页面表单
+const form = ref()
 // 校验规则
 const rules = {
   username: [
@@ -39,13 +43,30 @@ const rules = {
   ],
 }
 // 注册前预校验
-const form = ref()
 const validateBeforeRegister = async () => {
   await form.value.validate()
   await userRegisterService(formModel.value)
   // alert('注册成功')
   ElMessage.success('注册成功')
   isRegister.value = false
+}
+
+// 页面切换清空要校验的字符
+watch(isRegister, () => {
+  formModel.value = { username: '', password: '', repassword: '' }
+})
+
+// 登录前预校验&登录成功存token
+const userStore = useUserStore()
+const validateBeforeLogin = async () => {
+  await form.value.validate()
+  const res = await userLoginService(formModel.value)
+  // console.log(res)
+  // console.log(res.data.token)
+  userStore.setToken(res.data.token)
+  ElMessage.success(res.data.message)
+  // 跳转到首页
+  router.push('/')
 }
 </script>
 
@@ -104,15 +125,20 @@ const validateBeforeRegister = async () => {
           <el-link type="info" :underline="false" @click="isRegister = false"> ← 返回 </el-link>
         </el-form-item>
       </el-form>
-      <el-form ref="form" size="large" autocomplete="off" v-else>
+      <el-form :model="formModel" :rules="rules" ref="form" size="large" autocomplete="off" v-else>
         <el-form-item>
           <h1>登录</h1>
         </el-form-item>
-        <el-form-item>
-          <el-input :prefix-icon="User" placeholder="请输入用户名"></el-input>
-        </el-form-item>
-        <el-form-item>
+        <el-form-item prop="username">
           <el-input
+            v-model="formModel.username"
+            :prefix-icon="User"
+            placeholder="请输入用户名"
+          ></el-input>
+        </el-form-item>
+        <el-form-item prop="password">
+          <el-input
+            v-model="formModel.password"
             name="password"
             :prefix-icon="Lock"
             type="password"
@@ -126,7 +152,9 @@ const validateBeforeRegister = async () => {
           </div>
         </el-form-item>
         <el-form-item>
-          <el-button class="button" type="primary" auto-insert-space>登录</el-button>
+          <el-button @click="validateBeforeLogin" class="button" type="primary" auto-insert-space
+            >登录</el-button
+          >
         </el-form-item>
         <el-form-item class="flex">
           <el-link type="info" :underline="false" @click="isRegister = true"> 注册 → </el-link>
