@@ -1,3 +1,4 @@
+import { useUserStore } from '@/stores'
 import { createRouter, createWebHistory } from 'vue-router'
 
 const router = createRouter({
@@ -19,8 +20,8 @@ const router = createRouter({
           component: () => import('@/views/article/ArticleChannel.vue'),
         },
         {
-          path: '/user/avator',
-          component: () => import('@/views/user/UserAvator.vue'),
+          path: '/user/avatar',
+          component: () => import('@/views/user/UserAvatar.vue'),
         },
         {
           path: '/user/password',
@@ -33,6 +34,17 @@ const router = createRouter({
       ],
     },
   ],
+})
+
+// 导航守卫
+router.beforeEach((to, from) => {
+  const userStore = useUserStore()
+  if (!userStore.token && to.path !== '/login') {
+    ElMessage.error('访问首页失败，请先登录')
+    return '/login'
+  }
+  // return false 取消导航
+  // return undefined(默认返回值)/true 直接放行
 })
 
 export default router
