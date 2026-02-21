@@ -16,12 +16,32 @@ import {
 import avatar from '@/assets/default.png'
 import { useUserStore } from '@/stores'
 import { onMounted } from 'vue'
-// 获取用户信息
+import router from '@/router'
+
+// 界面渲染时，获取用户信息
 const userStore = useUserStore()
 onMounted(() => {
   userStore.getUser()
 })
 console.log(userStore.user)
+
+// 处理下拉菜单
+const hanldeCommand = async (command) => {
+  if (command === 'logout') {
+    // 退出登录
+    await ElMessageBox.confirm('你确认退出Lawnk管理系统吗？', '温馨提示', {
+      type: 'warning',
+      confirmButtonText: '确认',
+      cancelButtonText: '取消',
+    })
+    userStore.setToken('')
+    userStore.removeUser()
+    router.push('/login')
+  } else {
+    // 用户界面跳转
+    router.push(`/user/${command}`)
+  }
+}
 </script>
 
 <template>
@@ -76,11 +96,14 @@ console.log(userStore.user)
             '无用户名，无昵称'
           }}</strong>
         </div>
-        <el-dropdown placement="bottom-end">
+        <!-- 下拉菜单 -->
+        <!-- 展示部分 -->
+        <el-dropdown @command="hanldeCommand" placement="bottom-end">
           <span class="el-dropdown__box">
             <el-avatar :src="userStore.user.user_pic || avatar" />
             <el-icon><CaretBottom /></el-icon>
           </span>
+          <!-- 折叠部分 -->
           <template #dropdown>
             <el-dropdown-menu>
               <el-dropdown-item command="profile" :icon="User">基本资料</el-dropdown-item>
