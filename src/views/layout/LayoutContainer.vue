@@ -14,6 +14,14 @@ import {
   CaretBottom,
 } from '@element-plus/icons-vue'
 import avatar from '@/assets/default.png'
+import { useUserStore } from '@/stores'
+import { onMounted } from 'vue'
+// 获取用户信息
+const userStore = useUserStore()
+onMounted(() => {
+  userStore.getUser()
+})
+console.log(userStore.user)
 </script>
 
 <template>
@@ -61,10 +69,16 @@ import avatar from '@/assets/default.png'
     </el-aside>
     <el-container>
       <el-header>
-        <div>管理人员：<strong>Lawnk</strong></div>
+        <div>
+          管理人员：<strong>{{
+            userStore.user.nickname ||
+            '无昵称，账号为:' + userStore.user.username ||
+            '无用户名，无昵称'
+          }}</strong>
+        </div>
         <el-dropdown placement="bottom-end">
           <span class="el-dropdown__box">
-            <el-avatar :src="avatar" />
+            <el-avatar :src="userStore.user.user_pic || avatar" />
             <el-icon><CaretBottom /></el-icon>
           </span>
           <template #dropdown>

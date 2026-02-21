@@ -7,3 +7,8 @@ export const userRegisterService = ({ username, password, repassword }) => {
 export const userLoginService = ({ username, password }) => {
   return http.post('api/login', { username, password })
 }
+
+// 用户信息获取
+export const userGetInfoService = () => {
+  return http.get('/my/userinfo')
+}

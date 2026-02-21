@@ -9,7 +9,7 @@ const baseURL = 'http://big-event-vue-api-t.itheima.net'
 const httpInstance = axios.create({
   // TODO 1. 基础地址，超时时间
   baseURL,
-  timeout: 20000,
+  timeout: 20000, // 20s
 })
 
 // axios请求拦截器
