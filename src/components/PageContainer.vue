@@ -6,9 +6,7 @@
         <!-- 文章标题 -->
         <slot name="title"></slot>
         <!-- 按钮 -->
-        <el-button type="primary">
-          <slot name="extra"></slot>
-        </el-button>
+        <slot name="extra"></slot>
       </div>
     </template>
     <!-- 内容 -->
