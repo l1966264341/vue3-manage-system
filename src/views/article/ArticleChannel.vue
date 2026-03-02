@@ -1,13 +1,14 @@
 <script setup>
-import { articleChannelListService } from '@/api/article'
+import { articleChannelListService, articleDelChannelService } from '@/api/article'
 import { Edit, Delete } from '@element-plus/icons-vue'
 import { ref } from 'vue'
-import EditChannel from './components/EditChannel.vue'
+import DialogEdit from './components/DialogEdit.vue'
 
 const channelList = ref([])
 const loading = ref(false)
 const dialog = ref(null)
 
+// 加载页面
 const getChannelList = async () => {
   loading.value = true
   const res = await articleChannelListService()
@@ -17,12 +18,20 @@ const getChannelList = async () => {
 }
 getChannelList()
 
-// 对文章进行操作
+// 对文章进行操作 弹出对话框
 const onEditChannel = (row) => {
   dialog.value.onChannel(row)
 }
-const onDelChannel = (row) => {
-  console.log(row)
+const onDelChannel = async (row) => {
+  await ElMessageBox.confirm('确认删除吗', '温馨提示', {
+    type: 'warning',
+    confirmButtonText: '确认',
+    cancelButtonText: '取消',
+  })
+  await articleDelChannelService(row.id)
+  ElMessage.success('删除成功')
+  // 页面回显
+  getChannelList()
 }
 const onAddChannel = () => {
   dialog.value.onChannel({})
@@ -54,11 +63,12 @@ const onAddChannel = () => {
           ></el-button>
         </template>
       </el-table-column>
-      <!--  -->
+      <!-- 空状态 -->
       <template #empty>
         <el-empty description="没有任何数据啊啊啊啊啊啊啊集美，谢谢"></el-empty>
       </template>
     </el-table>
-    <EditChannel ref="dialog"></EditChannel>
+    <!-- success 页面回显 -->
+    <DialogEdit @success="getChannelList" ref="dialog"></DialogEdit>
   </PageContainer>
 </template>
