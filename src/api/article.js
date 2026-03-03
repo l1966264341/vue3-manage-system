@@ -3,7 +3,7 @@ export const articleChannelListService = () => {
   return http.get('/my/cate/list')
 }
 
-// 文章分类操作
+// 文章操作
 export const articleAddChannelService = (data) => http.post('/my/cate/add', data)
 
 export const articleEditChannelService = (data) => http.put('/my/cate/info', data)

@@ -1,6 +1,8 @@
 <script setup>
 import { Delete, Edit } from '@element-plus/icons-vue'
 import { ref } from 'vue'
+import ChannelSelect from './components/ChannelSelect.vue'
+
 // 假数据
 const articleList = ref([
   {
@@ -26,7 +28,16 @@ const onDelArticle = (row) => {
 const onEditArticle = (row) => {
   console.log(row)
 }
+
+// 文章分类 父组件绑定参数
+const cateParams = ref({
+  pagenum: 1,
+  pagesize: 5,
+  cate_id: '',
+  state: '',
+})
 </script>
+
 <template>
   <PageContainer>
     <!-- 文章头部 -->
@@ -38,13 +49,10 @@ const onEditArticle = (row) => {
     <!-- 操作表单 -->
     <el-form inline>
       <el-form-item label="文章分类:">
-        <el-select placeholder="请选择" style="width: 130px">
-          <el-option label="新闻" value="101"></el-option>
-          <el-option label="体育" value="102"></el-option>
-        </el-select>
+        <ChannelSelect v-model="cateParams.cate_id"></ChannelSelect>
       </el-form-item>
       <el-form-item label="发布状态:">
-        <el-select placeholder="请选择" style="width: 130px">
+        <el-select style="width: 130px" v-model="cateParams.state">
           <el-option label="已发布" value="已发布"></el-option>
           <el-option label="草稿" value="草稿"></el-option>
         </el-select>
