@@ -2,32 +2,8 @@
 import { Delete, Edit } from '@element-plus/icons-vue'
 import { ref } from 'vue'
 import ChannelSelect from './components/ChannelSelect.vue'
-
-// 假数据
-const articleList = ref([
-  {
-    id: 5961,
-    title: '新的文章啊',
-    pub_date: '2022-07-10 14:53:52.604',
-    state: '已发布',
-    cate_name: '体育',
-  },
-  {
-    id: 5962,
-    title: '新的文章啊',
-    pub_date: '2022-07-10 14:54:30.904',
-    state: '草稿',
-    cate_name: '体育',
-  },
-])
-
-// 文章操作管理
-const onDelArticle = (row) => {
-  console.log(row)
-}
-const onEditArticle = (row) => {
-  console.log(row)
-}
+import { articleGetListService } from '@/api/article'
+import { formatTime } from '@/utils/format'
 
 // 文章分类 父组件绑定参数
 const cateParams = ref({
@@ -36,6 +12,26 @@ const cateParams = ref({
   cate_id: '',
   state: '',
 })
+// 文章列表数据
+const articleList = ref([])
+// 总条数
+const total = ref(0)
+
+// 获取文章列表
+const getArticleList = async () => {
+  const res = await articleGetListService(cateParams.value)
+  articleList.value = res.data.data
+  total.value = res.data.total
+}
+getArticleList()
+
+// 文章操作管理
+const onDelArticle = row => {
+  console.log(row)
+}
+const onEditArticle = row => {
+  console.log(row)
+}
 </script>
 
 <template>
@@ -70,7 +66,11 @@ const cateParams = ref({
         </template>
       </el-table-column>
       <el-table-column label="分类" prop="cate_name"></el-table-column>
-      <el-table-column label="发表时间" prop="pub_date"></el-table-column>
+      <el-table-column label="发表时间" prop="pub_date">
+        <template #default="{ row }">
+          {{ formatTime(row.pub_date) }}
+        </template>
+      </el-table-column>
       <el-table-column label="状态" prop="state"></el-table-column>
       <el-table-column label="操作" width="100">
         <template #default="{ row }">
