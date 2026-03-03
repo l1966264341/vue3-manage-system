@@ -2,11 +2,14 @@
 import { Delete, Edit } from '@element-plus/icons-vue'
 import { ref } from 'vue'
 import ChannelSelect from './components/ChannelSelect.vue'
+import DrawerEdit from './components/DrawerEdit.vue'
 import { articleGetListService } from '@/api/article'
 import { formatTime } from '@/utils/format'
 
 // loading效果
 const loading = ref(false)
+// 抽屉容器
+const drawerRef = ref()
 
 // 文章分类 父组件绑定参数
 const cateParams = ref({
@@ -35,7 +38,10 @@ const onDelArticle = row => {
   console.log(row)
 }
 const onEditArticle = row => {
-  console.log(row)
+  drawerRef.value.open(row)
+}
+const onAddArticle = () => {
+  drawerRef.value.open({})
 }
 
 // 分页管理
@@ -67,7 +73,7 @@ const handleReset = () => {
     <!-- 文章头部 -->
     <template #title> 文章管理 </template>
     <template #extra>
-      <el-button type="primary">管理文章</el-button>
+      <el-button @click="onAddArticle" type="primary">管理文章</el-button>
     </template>
     <!-- 主体内容 -->
     <!-- 操作表单 -->
@@ -131,5 +137,7 @@ const handleReset = () => {
       @current-change="handleCurrentChange"
       style="margin-top: 20px; justify-content: flex-end"
     />
+    <!-- 文章管理-抽屉容器 -->
+    <DrawerEdit ref="drawerRef"></DrawerEdit>
   </PageContainer>
 </template>

@@ -109,6 +109,7 @@ const validateBeforeLogin = async () => {
             :prefix-icon="Lock"
             type="password"
             placeholder="请输入再次密码"
+            @keyup.enter="validateBeforeRegister"
           ></el-input>
         </el-form-item>
         <el-form-item>
@@ -143,6 +144,7 @@ const validateBeforeLogin = async () => {
             :prefix-icon="Lock"
             type="password"
             placeholder="请输入密码"
+            @keyup.enter="validateBeforeLogin"
           ></el-input>
         </el-form-item>
         <el-form-item class="flex">
