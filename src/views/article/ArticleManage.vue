@@ -5,6 +5,9 @@ import ChannelSelect from './components/ChannelSelect.vue'
 import { articleGetListService } from '@/api/article'
 import { formatTime } from '@/utils/format'
 
+// loading效果
+const loading = ref(false)
+
 // 文章分类 父组件绑定参数
 const cateParams = ref({
   pagenum: 1,
@@ -19,9 +22,11 @@ const total = ref(0)
 
 // 获取文章列表
 const getArticleList = async () => {
+  loading.value = true
   const res = await articleGetListService(cateParams.value)
   articleList.value = res.data.data
   total.value = res.data.total
+  loading.value = false
 }
 getArticleList()
 
@@ -41,6 +46,18 @@ const handleSizeChange = size => {
 }
 const handleCurrentChange = num => {
   cateParams.value.pagenum = num
+  getArticleList()
+}
+
+// 搜索重置功能
+const handleSearch = () => {
+  cateParams.value.pagenum = 1
+  getArticleList()
+}
+const handleReset = () => {
+  cateParams.value.cate_id = ''
+  cateParams.value.state = ''
+  cateParams.value.pagenum = 1
   getArticleList()
 }
 </script>
@@ -65,12 +82,12 @@ const handleCurrentChange = num => {
         </el-select>
       </el-form-item>
       <el-form-item>
-        <el-button type="primary">搜索</el-button>
-        <el-button>重置</el-button>
+        <el-button @click="handleSearch" type="primary">搜索</el-button>
+        <el-button @click="handleReset">重置</el-button>
       </el-form-item>
     </el-form>
     <!-- 表格渲染 -->
-    <el-table :data="articleList" style="width: 100%">
+    <el-table v-loading="loading" :data="articleList" style="width: 100%">
       <el-table-column label="文章标题" prop="title" width="200">
         <template #default="{ row }">
           <el-link type="primary" :underline="false">{{ row.title }}</el-link>
