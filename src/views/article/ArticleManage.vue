@@ -8,7 +8,7 @@ import { formatTime } from '@/utils/format'
 // 文章分类 父组件绑定参数
 const cateParams = ref({
   pagenum: 1,
-  pagesize: 5,
+  pagesize: 3,
   cate_id: '',
   state: '',
 })
@@ -31,6 +31,17 @@ const onDelArticle = row => {
 }
 const onEditArticle = row => {
   console.log(row)
+}
+
+// 分页管理
+const handleSizeChange = size => {
+  cateParams.value.pagenum = 1
+  cateParams.value.pagesize = size
+  getArticleList()
+}
+const handleCurrentChange = num => {
+  cateParams.value.pagenum = num
+  getArticleList()
 }
 </script>
 
@@ -91,5 +102,17 @@ const onEditArticle = row => {
         </template>
       </el-table-column>
     </el-table>
+    <!-- 分页渲染 -->
+    <el-pagination
+      v-model:current-page="cateParams.pagenum"
+      v-model:page-size="cateParams.pagesize"
+      :page-sizes="[2, 3, 5]"
+      :background="true"
+      layout="jumper, total, sizes, prev, pager, next"
+      :total="total"
+      @size-change="handleSizeChange"
+      @current-change="handleCurrentChange"
+      style="margin-top: 20px; justify-content: flex-end"
+    />
   </PageContainer>
 </template>
