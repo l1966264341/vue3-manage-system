@@ -79,7 +79,7 @@ const handleReset = () => {
     <!-- 操作表单 -->
     <el-form inline>
       <el-form-item label="文章分类:">
-        <ChannelSelect v-model="cateParams.cate_id"></ChannelSelect>
+        <ChannelSelect v-model="cateParams.cate_id" width="130px"></ChannelSelect>
       </el-form-item>
       <el-form-item label="发布状态:">
         <el-select style="width: 130px" v-model="cateParams.state">

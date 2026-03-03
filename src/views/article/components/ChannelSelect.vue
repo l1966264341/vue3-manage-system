@@ -7,6 +7,9 @@ defineProps({
   modelValue: {
     type: [String, Number],
   },
+  width: {
+    type: String,
+  },
 })
 // 传出modelValue
 const emit = defineEmits(['update:modelValue'])
@@ -26,7 +29,7 @@ getChannelList()
     :modelValue="modelValue"
     @update:modelValue="emit('update:modelValue', $event)"
     placeholder="请选择"
-    style="width: 130px"
+    :style="{ width }"
   >
     <el-option
       v-for="channel in channelList"
