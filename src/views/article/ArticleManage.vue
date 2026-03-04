@@ -45,7 +45,7 @@ const onAddArticle = () => {
 }
 // 成功发布
 const onPublishSuccess = type => {
-  if (type === 'publish') {
+  if (type === 'add') {
     const lastPage = Math.ceil((total.value + 1) / cateParams.value.pagesize)
     cateParams.value.pagenum = lastPage
   }

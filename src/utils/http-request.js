@@ -14,7 +14,7 @@ const httpInstance = axios.create({
 
 // axios请求拦截器
 httpInstance.interceptors.request.use(
-  (config) => {
+  config => {
     // TODO 2. 携带token
     const userStore = useUserStore()
     if (userStore.token) {
@@ -22,12 +22,12 @@ httpInstance.interceptors.request.use(
     }
     return config
   },
-  (err) => Promise.reject(err),
+  err => Promise.reject(err),
 )
 
 // axios响应式拦截器
 httpInstance.interceptors.response.use(
-  (res) => {
+  res => {
     // TODO 4. 摘取核心响应数据
     if (res.data.code === 0) {
       return res
@@ -36,7 +36,7 @@ httpInstance.interceptors.response.use(
     ElMessage.error(res.data.message || '服务异常')
     return Promise.reject(res.data)
   },
-  (err) => {
+  err => {
     // TODO 5. 处理401错误
     // 错误的特殊情况
     if (err.response?.status === 401) {
@@ -49,3 +49,4 @@ httpInstance.interceptors.response.use(
 )
 
 export default httpInstance
+export { baseURL }

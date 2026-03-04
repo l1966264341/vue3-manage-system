@@ -4,7 +4,9 @@ import ChannelSelect from './ChannelSelect.vue'
 import { Plus } from '@element-plus/icons-vue'
 import { QuillEditor } from '@vueup/vue-quill'
 import '@vueup/vue-quill/dist/vue-quill.snow.css'
-import { articlePublishService } from '@/api/article'
+import { articleEditInfoService, articleGetInfoService, articlePublishService } from '@/api/article'
+import { baseURL } from '@/utils/http-request'
+import axios from 'axios'
 
 const visibleDrawer = ref(false)
 
@@ -28,17 +30,40 @@ const defaultForm = {
 }
 const formModel = ref({ ...defaultForm })
 
-const open = row => {
+const open = async row => {
   visibleDrawer.value = true
   if (row.id) {
-    console.log('编辑回显')
-    formModel.value = { ...row }
+    // 编辑文章，内容回显
+    const res = await articleGetInfoService(row.id)
+    formModel.value = res.data.data
+    imgUrl.value = baseURL + formModel.value.cover_img
+    // 转化为file对象
+    formModel.value.cover_img = await imageUrlToFile(imgUrl.value, formModel.value.cover_img)
   } else {
-    console.log('添加功能')
-    // 文章添加完成，内容重置
+    // 添加文章，内容重置
     formModel.value = { ...defaultForm }
     imgUrl.value = ''
     editorQuillRef.value.setHTML('')
+  }
+}
+
+// AI生成：将网络图片地址转换为File对象
+async function imageUrlToFile(url, fileName) {
+  try {
+    // 第一步：使用axios获取网络图片数据
+    const response = await axios.get(url, { responseType: 'arraybuffer' })
+    const imageData = response.data
+
+    // 第二步：将图片数据转换为Blob对象
+    const blob = new Blob([imageData], { type: response.headers['content-type'] })
+
+    // 第三步：创建一个新的File对象
+    const file = new File([blob], fileName, { type: blob.type })
+
+    return file
+  } catch (error) {
+    console.error('将图片转换为File对象时发生错误:', error)
+    throw error
   }
 }
 
@@ -55,11 +80,16 @@ const handlePublish = async state => {
 
   // 编辑旧文章 or 发布新文章  编辑文章需要回显
   if (formModel.value.id) {
-    console.log('编辑操作')
+    // 编辑
+    await articleEditInfoService(fd)
+    ElMessage.success('编辑成功')
+    emit('success', 'edit')
+    visibleDrawer.value = false
   } else {
+    // 发布
     await articlePublishService(fd)
     ElMessage.success('添加成功')
-    emit('success', 'publish')
+    emit('success', 'add')
     visibleDrawer.value = false
   }
 }
