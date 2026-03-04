@@ -43,6 +43,14 @@ const onEditArticle = row => {
 const onAddArticle = () => {
   drawerRef.value.open({})
 }
+// 成功发布
+const onPublishSuccess = type => {
+  if (type === 'publish') {
+    const lastPage = Math.ceil((total.value + 1) / cateParams.value.pagesize)
+    cateParams.value.pagenum = lastPage
+  }
+  getArticleList()
+}
 
 // 分页管理
 const handleSizeChange = size => {
@@ -73,7 +81,7 @@ const handleReset = () => {
     <!-- 文章头部 -->
     <template #title> 文章管理 </template>
     <template #extra>
-      <el-button @click="onAddArticle" type="primary">管理文章</el-button>
+      <el-button @click="onAddArticle" type="primary">添加文章</el-button>
     </template>
     <!-- 主体内容 -->
     <!-- 操作表单 -->
@@ -138,6 +146,6 @@ const handleReset = () => {
       style="margin-top: 20px; justify-content: flex-end"
     />
     <!-- 文章管理-抽屉容器 -->
-    <DrawerEdit ref="drawerRef"></DrawerEdit>
+    <DrawerEdit ref="drawerRef" @success="onPublishSuccess"></DrawerEdit>
   </PageContainer>
 </template>
