@@ -3,7 +3,7 @@ import { Delete, Edit } from '@element-plus/icons-vue'
 import { ref } from 'vue'
 import ChannelSelect from './components/ChannelSelect.vue'
 import DrawerEdit from './components/DrawerEdit.vue'
-import { articleGetListService } from '@/api/article'
+import { artDelService, articleGetListService } from '@/api/article'
 import { formatTime } from '@/utils/format'
 
 // loading效果
@@ -34,12 +34,22 @@ const getArticleList = async () => {
 getArticleList()
 
 // 文章操作管理
-const onDelArticle = row => {
-  console.log(row)
+// 删
+const onDelArticle = async row => {
+  await ElMessageBox.confirm('你确认删除该文章信息吗？', '温馨提示', {
+    type: 'warning',
+    confirmButtonText: '确认',
+    cancelButtonText: '取消',
+  })
+  await artDelService(row.id)
+  ElMessage({ type: 'success', message: '删除成功' })
+  getArticleList()
 }
+// 改
 const onEditArticle = row => {
   drawerRef.value.open(row)
 }
+// 增
 const onAddArticle = () => {
   drawerRef.value.open({})
 }

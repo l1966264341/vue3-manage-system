@@ -24,3 +24,5 @@ export const articlePublishService = data => http.post('/my/article/add', data)
 export const articleGetInfoService = id => http.get('my/article/info', { params: { id } })
 // 编辑文章详情
 export const articleEditInfoService = data => http.put('my/article/info', data)
+// 删除具体文章
+export const artDelService = id => http.delete('my/article/info', { params: { id } })
