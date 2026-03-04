@@ -12,3 +12,12 @@ export const userLoginService = ({ username, password }) => {
 export const userGetInfoService = () => {
   return http.get('/my/userinfo')
 }
+
+// 更新用户信息
+export const userUpdateInfoService = ({ id, nickname, email }) =>
+  http.put('/my/userinfo', { id, nickname, email })
+// 上传头像
+export const userUploadAvatarService = avatar => http.patch('/my/update/avatar', { avatar })
+// 更换密码
+export const userUpdatePassService = ({ old_pwd, new_pwd, re_pwd }) =>
+  http.patch('/my/updatepwd', { old_pwd, new_pwd, re_pwd })
