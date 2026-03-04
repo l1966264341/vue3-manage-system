@@ -2,6 +2,9 @@
 import { ref } from 'vue'
 import ChannelSelect from './ChannelSelect.vue'
 import { Plus } from '@element-plus/icons-vue'
+import { QuillEditor } from '@vueup/vue-quill'
+import '@vueup/vue-quill/dist/vue-quill.snow.css'
+
 const visibleDrawer = ref(false)
 
 // 图片上传属性
@@ -68,7 +71,10 @@ defineExpose({
       </el-form-item>
       <!-- 文章内容编辑 -->
       <el-form-item label="文章内容" prop="content">
-        <div class="editor">富文本编辑器</div>
+        <div class="editor">
+          <quill-editor theme="snow" v-model:content="formModel.content" contentType="html">
+          </quill-editor>
+        </div>
       </el-form-item>
       <!-- 按钮 -->
       <el-form-item>
@@ -80,6 +86,7 @@ defineExpose({
 </template>
 
 <style lang="scss" scoped>
+// 图片上传框
 .avatar-uploader {
   :deep() {
     .avatar {
@@ -105,6 +112,13 @@ defineExpose({
       height: 178px;
       text-align: center;
     }
+  }
+}
+// 富文本编辑器
+.editor {
+  width: 100%;
+  :deep(.ql-editor) {
+    min-height: 200px;
   }
 }
 </style>
