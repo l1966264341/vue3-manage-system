@@ -6,7 +6,7 @@ export const useUserStore = defineStore(
   () => {
     // token
     const token = ref('')
-    const setToken = (newTokenValue) => {
+    const setToken = newTokenValue => {
       token.value = newTokenValue
     }
     // user

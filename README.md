@@ -1,44 +1,15 @@
 # vue3-manage-system
 
-This template should help get you started developing with Vue 3 in Vite.
+项目概述： 基于 Vue3 的管理系统，实现文章发布、分类管理、用户中心等核心模块，支持完整的 CRUD 操作。
 
-## Recommended IDE Setup
+- [Github地址：文章管理系统](https://github.com/l1966264341/vue3-manage-system)
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
-
-## Recommended Browser Setup
-
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
-
-```sh
-pnpm install
-```
-
-### Compile and Hot-Reload for Development
+##### 项目启动方式
 
 ```sh
 pnpm dev
 ```
 
-### Compile and Minify for Production
+##### 完整的Commits
 
-```sh
-pnpm build
-```
-
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
-pnpm lint
-```
+![](./README.png)
