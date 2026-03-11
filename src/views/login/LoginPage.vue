@@ -1,20 +1,26 @@
 <script setup>
-import { User, Lock } from '@element-plus/icons-vue'
+// Vue 核心
 import { ref, watch } from 'vue'
+// API 服务
 import { userRegisterService, userLoginService } from '@/api/user'
-import { useUserStore } from '@/stores'
+// 路由与状态管理
 import router from '@/router'
+import { useUserStore } from '@/stores'
+// 图标
+import { User, Lock } from '@element-plus/icons-vue'
+
+// 页面状态
 const isRegister = ref(false)
 
-// 注册登录页面基本校验
+// 表单实例（用于调用validate方法）
+const form = ref()
+// 表单数据
 const formModel = ref({
   username: '',
   password: '',
   repassword: '',
 })
-// 获取页面表单
-const form = ref()
-// 校验规则
+// 表单校验规则
 const rules = {
   username: [
     // 非空校验
@@ -68,12 +74,26 @@ const validateBeforeLogin = async () => {
   // 跳转到首页
   router.push('/')
 }
+
+// 用作者账号一键登录
+const developerLogin = async () => {
+  formModel.value = {
+    username: '1966264341',
+    password: '123456',
+  }
+  const res = await userLoginService(formModel.value)
+  userStore.setToken(res.data.token)
+  ElMessage.success(res.data.message)
+  // 跳转到首页
+  router.push('/')
+}
 </script>
 
 <template>
   <el-row class="login-page">
     <el-col :span="12" class="bg"></el-col>
     <el-col :span="6" :offset="3" class="form">
+      <!-- 注册 -->
       <el-form
         :model="formModel"
         :rules="rules"
@@ -126,6 +146,7 @@ const validateBeforeLogin = async () => {
           <el-link type="info" :underline="false" @click="isRegister = false"> ← 返回 </el-link>
         </el-form-item>
       </el-form>
+      <!-- 登录 -->
       <el-form :model="formModel" :rules="rules" ref="form" size="large" autocomplete="off" v-else>
         <el-form-item>
           <h1>登录</h1>
@@ -149,13 +170,18 @@ const validateBeforeLogin = async () => {
         </el-form-item>
         <el-form-item class="flex">
           <div class="flex">
-            <el-checkbox>记住我</el-checkbox>
+            <!-- <el-checkbox>记住我</el-checkbox> -->
             <el-link type="primary" :underline="false">忘记密码？</el-link>
           </div>
         </el-form-item>
         <el-form-item>
           <el-button @click="validateBeforeLogin" class="button" type="primary" auto-insert-space
             >登录</el-button
+          >
+        </el-form-item>
+        <el-form-item>
+          <el-button @click="developerLogin" class="button" type="primary" auto-insert-space
+            >使用作者账号一键登录</el-button
           >
         </el-form-item>
         <el-form-item class="flex">
