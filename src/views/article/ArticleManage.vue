@@ -3,6 +3,7 @@ import { Delete, Edit } from '@element-plus/icons-vue'
 import { ref } from 'vue'
 import ChannelSelect from './components/ChannelSelect.vue'
 import DrawerEdit from './components/DrawerEdit.vue'
+import MyDrawer from './components/MyDrawer.vue'
 import { artDelService, articleGetListService } from '@/api/article'
 import { formatTime } from '@/utils/format'
 
@@ -84,6 +85,14 @@ const handleReset = () => {
   cateParams.value.pagenum = 1
   getArticleList()
 }
+
+// 自己手写抽屉
+// 抽屉容器
+const myDrawerRef = ref()
+// 弹出按钮功能
+const onDrawerVisible = () => {
+  myDrawerRef.value.onOpen()
+}
 </script>
 
 <template>
@@ -91,6 +100,7 @@ const handleReset = () => {
     <!-- 文章头部 -->
     <template #title> 文章管理 </template>
     <template #extra>
+      <el-button @click="onDrawerVisible" type="primary">测试弹出myDrawer</el-button>
       <el-button @click="onAddArticle" type="primary">添加文章</el-button>
     </template>
     <!-- 主体内容 -->
@@ -157,5 +167,6 @@ const handleReset = () => {
     />
     <!-- 文章管理-抽屉容器 -->
     <DrawerEdit ref="drawerRef" @success="onPublishSuccess"></DrawerEdit>
+    <MyDrawer ref="myDrawerRef"></MyDrawer>
   </PageContainer>
 </template>

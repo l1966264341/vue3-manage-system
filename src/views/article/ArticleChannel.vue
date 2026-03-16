@@ -1,8 +1,12 @@
 <script setup>
-import { articleChannelListService, articleDelChannelService } from '@/api/article'
+import {
+  articleChannelListService,
+  articleDelChannelService,
+} from '@/api/article'
 import { Edit, Delete } from '@element-plus/icons-vue'
 import { ref } from 'vue'
 import DialogEdit from './components/DialogEdit.vue'
+import MyCascader from './components/MyCascader.vue'
 
 const channelList = ref([])
 const loading = ref(false)
@@ -19,10 +23,10 @@ const getChannelList = async () => {
 getChannelList()
 
 // 对文章进行操作 弹出对话框
-const onEditChannel = (row) => {
+const onEditChannel = row => {
   dialog.value.onChannel(row)
 }
-const onDelChannel = async (row) => {
+const onDelChannel = async row => {
   await ElMessageBox.confirm('确认删除吗', '温馨提示', {
     type: 'warning',
     confirmButtonText: '确认',
@@ -52,7 +56,13 @@ const onAddChannel = () => {
       <el-table-column label="分类别名" prop="cate_alias"></el-table-column>
       <el-table-column label="操作" width="150">
         <template #default="{ row }">
-          <el-button :icon="Edit" circle type="primary" plain @click="onEditChannel(row)">
+          <el-button
+            :icon="Edit"
+            circle
+            type="primary"
+            plain
+            @click="onEditChannel(row)"
+          >
           </el-button>
           <el-button
             :icon="Delete"
@@ -70,5 +80,7 @@ const onAddChannel = () => {
     </el-table>
     <!-- success 页面回显 -->
     <DialogEdit @success="getChannelList" ref="dialog"></DialogEdit>
+    <!-- 手写组件 -->
+    <MyCascader></MyCascader>
   </PageContainer>
 </template>

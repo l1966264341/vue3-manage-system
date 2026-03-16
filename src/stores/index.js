@@ -7,5 +7,4 @@ pinia.use(persist) // 注册持久化插件
 export default pinia
 
 // 仓库由index统一导出
-export * from './modules/counter'
 export * from './modules/user'

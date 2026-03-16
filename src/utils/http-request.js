@@ -28,11 +28,11 @@ httpInstance.interceptors.request.use(
 // axios响应式拦截器
 httpInstance.interceptors.response.use(
   res => {
-    // TODO 4. 摘取核心响应数据
+    // TODO 3. 摘取核心响应数据
     if (res.data.code === 0) {
       return res
     }
-    // TODO 3. 处理业务失败
+    // TODO 4. 处理业务失败
     ElMessage.error(res.data.message || '服务异常')
     return Promise.reject(res.data)
   },
