@@ -40,10 +40,17 @@ const onSubmit = async () => {
 </script>
 
 <template>
-  <page-container title="基本资料">
+  <page-container>
+    <template #title>基本资料</template>
     <el-row>
       <el-col :span="12">
-        <el-form :model="userInfo" :rules="rules" ref="formRef" label-width="100px" size="large">
+        <el-form
+          :model="userInfo"
+          :rules="rules"
+          ref="formRef"
+          label-width="100px"
+          size="large"
+        >
           <el-form-item label="登录名称">
             <el-input v-model="userInfo.username" disabled></el-input>
           </el-form-item>

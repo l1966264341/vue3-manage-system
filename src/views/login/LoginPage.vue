@@ -32,7 +32,11 @@ const rules = {
     // 非空
     { required: true, message: '密码不能为空', trigger: 'blur' },
     // 正则校验：长度为6-15的非空字符串   \S 非空字符
-    { pattern: /^\S{6,15}$/, message: '必须为长度为6-15的非空字符串', trigger: 'blur' },
+    {
+      pattern: /^\S{6,15}$/,
+      message: '必须为长度为6-15的非空字符串',
+      trigger: 'blur',
+    },
   ],
   repassword: [
     // 自定义校验  确认密码
@@ -143,11 +147,20 @@ const developerLogin = async () => {
           </el-button>
         </el-form-item>
         <el-form-item class="flex">
-          <el-link type="info" :underline="false" @click="isRegister = false"> ← 返回 </el-link>
+          <el-link type="info" :underline="false" @click="isRegister = false">
+            ← 返回
+          </el-link>
         </el-form-item>
       </el-form>
       <!-- 登录 -->
-      <el-form :model="formModel" :rules="rules" ref="form" size="large" autocomplete="off" v-else>
+      <el-form
+        :model="formModel"
+        :rules="rules"
+        ref="form"
+        size="large"
+        autocomplete="off"
+        v-else
+      >
         <el-form-item>
           <h1>登录</h1>
         </el-form-item>
@@ -175,17 +188,27 @@ const developerLogin = async () => {
           </div>
         </el-form-item>
         <el-form-item>
-          <el-button @click="validateBeforeLogin" class="button" type="primary" auto-insert-space
+          <el-button
+            @click="validateBeforeLogin"
+            class="button"
+            type="primary"
+            auto-insert-space
             >登录</el-button
           >
         </el-form-item>
         <el-form-item>
-          <el-button @click="developerLogin" class="button" type="primary" auto-insert-space
+          <el-button
+            @click="developerLogin"
+            class="button"
+            type="primary"
+            auto-insert-space
             >使用作者账号一键登录</el-button
           >
         </el-form-item>
         <el-form-item class="flex">
-          <el-link type="info" :underline="false" @click="isRegister = true"> 注册 → </el-link>
+          <el-link type="info" :underline="false" @click="isRegister = true">
+            注册 →
+          </el-link>
         </el-form-item>
       </el-form>
     </el-col>
@@ -197,9 +220,7 @@ const developerLogin = async () => {
   height: 100vh;
   background-color: #fff;
   .bg {
-    background:
-      url('@/assets/logo2.png') no-repeat 60% center / 240px auto,
-      url('@/assets/login_bg.jpg') no-repeat center / cover;
+    background: url('@/assets/vue.png') no-repeat center / cover;
     border-radius: 0 20px 20px 0;
   }
   .form {

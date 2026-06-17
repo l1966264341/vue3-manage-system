@@ -85,7 +85,6 @@ const handleReset = () => {
   cateParams.value.pagenum = 1
   getArticleList()
 }
-
 // 自己手写抽屉
 // 抽屉容器
 const myDrawerRef = ref()
@@ -100,14 +99,19 @@ const onDrawerVisible = () => {
     <!-- 文章头部 -->
     <template #title> 文章管理 </template>
     <template #extra>
-      <el-button @click="onDrawerVisible" type="primary">测试弹出myDrawer</el-button>
+      <el-button @click="onDrawerVisible" type="primary"
+        >测试弹出myDrawer</el-button
+      >
       <el-button @click="onAddArticle" type="primary">添加文章</el-button>
     </template>
     <!-- 主体内容 -->
     <!-- 操作表单 -->
     <el-form inline>
       <el-form-item label="文章分类:">
-        <ChannelSelect v-model="cateParams.cate_id" width="130px"></ChannelSelect>
+        <ChannelSelect
+          v-model="cateParams.cate_id"
+          width="130px"
+        ></ChannelSelect>
       </el-form-item>
       <el-form-item label="发布状态:">
         <el-select style="width: 130px" v-model="cateParams.state">

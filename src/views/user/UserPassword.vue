@@ -75,10 +75,17 @@ const onReset = () => {
 }
 </script>
 <template>
-  <page-container title="重置密码">
+  <page-container>
+    <template #title>重置密码</template>
     <el-row>
       <el-col :span="12">
-        <el-form :model="pwdForm" :rules="rules" ref="formRef" label-width="100px" size="large">
+        <el-form
+          :model="pwdForm"
+          :rules="rules"
+          ref="formRef"
+          label-width="100px"
+          size="large"
+        >
           <el-form-item label="原密码" prop="old_pwd">
             <el-input v-model="pwdForm.old_pwd" type="password"></el-input>
           </el-form-item>

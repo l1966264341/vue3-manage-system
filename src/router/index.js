@@ -16,8 +16,8 @@ const router = createRouter({
           component: () => import('@/views/article/ArticleManage.vue'),
         },
         {
-          path: '/article/channel',
-          component: () => import('@/views/article/ArticleChannel.vue'),
+          path: '/article/classify',
+          component: () => import('@/views/article/ArticleClassify.vue'),
         },
         {
           path: '/user/avatar',
@@ -30,6 +30,11 @@ const router = createRouter({
         {
           path: '/user/profile',
           component: () => import('@/views/user/UserProfile.vue'),
+        },
+        // 数据集展示
+        {
+          path: '/dataset',
+          component: () => import('@/views/dataset/DataDisplay.vue'),
         },
       ],
     },
