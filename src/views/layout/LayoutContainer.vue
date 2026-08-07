@@ -9,10 +9,13 @@ import {
   EditPen,
   SwitchButton,
   CaretBottom,
-  PieChart,
   Close,
+  PieChart,
+  TrendCharts,
+  UploadFilled,
 } from '@element-plus/icons-vue'
 import avatar from '@/assets/default.png'
+
 import { useUserStore } from '@/stores'
 import { onMounted } from 'vue'
 import router from '@/router'
@@ -24,7 +27,7 @@ onMounted(() => {
 })
 console.log(userStore.user)
 
-// 处理下拉菜单
+// 处理右上角下拉菜单
 const hanldeCommand = async command => {
   if (command === 'logout') {
     // 退出登录
@@ -68,7 +71,7 @@ const hanldeCommand = async command => {
           <span>文章管理</span>
         </el-menu-item>
         <!-- 菜单：数据集 -->
-        <el-sub-menu>
+        <el-sub-menu index="/dataset">
           <template #title>
             <el-icon><PieChart /></el-icon>
             <span>数据集</span>
@@ -77,6 +80,16 @@ const hanldeCommand = async command => {
           <el-menu-item index="/dataset">
             <el-icon><PieChart /></el-icon>
             <span>数据展示</span>
+          </el-menu-item>
+          <!-- 子菜单 -->
+          <el-menu-item index="/dataset/visualize">
+            <el-icon><TrendCharts /></el-icon>
+            <span>数据可视化</span>
+          </el-menu-item>
+          <!-- 子菜单 -->
+          <el-menu-item index="/dataset/upload">
+            <el-icon><UploadFilled /></el-icon>
+            <span>数据上传</span>
           </el-menu-item>
         </el-sub-menu>
         <!-- 菜单：个人中心 -->

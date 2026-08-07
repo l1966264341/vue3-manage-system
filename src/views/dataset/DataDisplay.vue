@@ -1,3 +1,4 @@
+<!-- AI写的，但自己有去理解 -->
 <script setup>
 import * as echarts from 'echarts'
 import { ref, onMounted, onUnmounted } from 'vue'

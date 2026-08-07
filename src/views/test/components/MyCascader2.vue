@@ -7,7 +7,14 @@ const options = [
     label: '前端',
     value: 'frontend',
     children: [
-      { label: 'Vue', value: 'vue' },
+      {
+        label: 'Vue',
+        value: 'vue',
+        children: [
+          { label: 'Vue2', value: 'vue2' },
+          { label: 'Vue3', value: 'vue3' },
+        ],
+      },
       { label: 'React', value: 'react' },
     ],
   },
@@ -17,17 +24,25 @@ const options = [
     children: [
       { label: 'Node.js', value: 'node' },
       { label: 'Go', value: 'go' },
-      { label: 'Java', value: 'java' },
+      {
+        label: 'Java',
+        value: 'java',
+        children: [
+          { label: 'Java8', value: 'java8' },
+          { label: 'Java11', value: 'java11' },
+        ],
+      },
     ],
   },
 ]
 
-// 默认选中的值
-const defaultSelected = ref('选择分类')
 // 控制下拉面板是否显示
 const showPanel = ref(false)
-// 当前展开的父级 value（只展开一个，因为一次只能展开一个）
+// 默认选中的值
+const defaultSelected = ref('选择分类')
+// 当前展开的父级和子级 value（只展开一个，因为一次只能展开一个）
 const expandedParent = ref(null)
+// const expandedChild = ref(null) (暂未完成)
 
 // 切换子菜单展开/折叠
 const toggleChild = parentValue => {
@@ -53,7 +68,7 @@ const selectItem = (child, parent) => {
     <button @click="showPanel = !showPanel">{{ defaultSelected }}</button>
 
     <!-- 下拉面板，只有 showPanel 为 true 才显示 -->
-    <div v-if="showPanel" class="panel">
+    <div v-show="showPanel" class="panel">
       <!-- 循环渲染一级菜单 -->
       <div v-for="parent in options" :key="parent.value" class="parent-item">
         <!-- 一级菜单的标题，点击时切换它的子菜单显示状态 -->
@@ -62,7 +77,7 @@ const selectItem = (child, parent) => {
           <span>{{ expandedParent === parent.value ? '▲' : '▼' }}</span>
         </div>
         <!-- 二级菜单：当 expandedParent 等于当前父级 value 时，才显示它的子项 -->
-        <div v-if="expandedParent === parent.value" class="child-list">
+        <div v-show="expandedParent === parent.value" class="child-list">
           <div
             v-for="child in parent.children"
             :key="child.value"
@@ -77,11 +92,15 @@ const selectItem = (child, parent) => {
   </div>
 </template>
 
-<style scoped>
+<style lang="scss" scoped>
+// 菜单整体
 .simple-cascader {
+  margin-left: 200px;
   position: relative;
   display: inline-block;
 }
+
+// 下拉面板
 .panel {
   position: absolute;
   top: 30px;
@@ -91,24 +110,31 @@ const selectItem = (child, parent) => {
   width: 200px;
   padding: 5px;
 }
+
+// 父项
 .parent-item {
   margin-bottom: 5px;
+
+  .parent-title {
+    background: #f0f0f0;
+    padding: 5px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+  }
 }
-.parent-title {
-  background: #f0f0f0;
-  padding: 5px;
-  cursor: pointer;
-  display: flex;
-  justify-content: space-between;
-}
+
+// 子项
 .child-list {
   padding-left: 20px;
-}
-.child-item {
-  padding: 5px;
-  cursor: pointer;
-}
-.child-item:hover {
-  background: #e0e0e0;
+
+  .child-item {
+    padding: 5px;
+    cursor: pointer;
+
+    &:hover {
+      background: #e0e0e0;
+    }
+  }
 }
 </style>

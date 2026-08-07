@@ -1,8 +1,8 @@
 <script setup>
-import { articleChannelListService } from '@/api/article'
+import { articleGetChannelService } from '@/api/article'
 import { ref } from 'vue'
 
-// 接收v-model传入的modelValue
+// 接收v-model传入的modelValue (传进来的是cate_id)
 defineProps({
   modelValue: {
     type: [String, Number],
@@ -18,7 +18,7 @@ const emit = defineEmits(['update:modelValue'])
 const channelList = ref([])
 // 获取下拉列表数据
 const getChannelList = async () => {
-  const res = await articleChannelListService()
+  const res = await articleGetChannelService()
   channelList.value = res.data.data
 }
 getChannelList()

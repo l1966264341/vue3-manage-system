@@ -1,5 +1,8 @@
-import { useUserStore } from '@/stores'
 import { createRouter, createWebHistory } from 'vue-router'
+import { ElMessage } from 'element-plus'
+
+import LayoutContainer from '@/views/layout/LayoutContainer.vue'
+import ArticleManage from '@/views/article/ArticleManage.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -8,33 +11,48 @@ const router = createRouter({
     { path: '/login', component: () => import('@/views/login/LoginPage.vue') },
     {
       path: '/',
-      component: () => import('@/views/layout/LayoutContainer.vue'),
+      component: LayoutContainer,
       redirect: '/article/manage',
       children: [
+        // 文章管理
         {
           path: '/article/manage',
-          component: () => import('@/views/article/ArticleManage.vue'),
+          component: ArticleManage,
         },
+        // 文章分类
         {
           path: '/article/classify',
           component: () => import('@/views/article/ArticleClassify.vue'),
         },
+        // 资料
+        {
+          path: '/user/profile',
+          component: () => import('@/views/user/UserProfile.vue'),
+        },
+        // 头像
         {
           path: '/user/avatar',
           component: () => import('@/views/user/UserAvatar.vue'),
         },
+        // 密码
         {
           path: '/user/password',
           component: () => import('@/views/user/UserPassword.vue'),
-        },
-        {
-          path: '/user/profile',
-          component: () => import('@/views/user/UserProfile.vue'),
         },
         // 数据集展示
         {
           path: '/dataset',
           component: () => import('@/views/dataset/DataDisplay.vue'),
+        },
+        // 数据集可视化
+        {
+          path: '/dataset/visualize',
+          component: () => import('@/views/dataset/DataVisualize.vue'),
+        },
+        // 数据集上传
+        {
+          path: '/dataset/upload',
+          component: () => import('@/views/dataset/DataUpload.vue'),
         },
       ],
     },
@@ -46,6 +64,7 @@ const router = createRouter({
 })
 
 // 导航守卫
+import { useUserStore } from '@/stores'
 router.beforeEach((to, from) => {
   const userStore = useUserStore()
   if (!userStore.token && to.path !== '/login') {

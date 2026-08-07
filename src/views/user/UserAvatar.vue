@@ -1,3 +1,4 @@
+<!-- 个人中心相关的东西都是AI搓的，不过很早之前都有去理解 -->
 <script setup>
 import { ref } from 'vue'
 import { Plus, Upload } from '@element-plus/icons-vue'

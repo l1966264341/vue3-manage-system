@@ -3,14 +3,14 @@
 import { ref } from 'vue'
 const isVisible = ref(false)
 // ref/expose方法
-const onOpen = () => {
-  isVisible.value = true
+const onVisible = () => {
+  isVisible.value = !isVisible.value
 }
 const onClose = () => {
   isVisible.value = false
 }
 defineExpose({
-  onOpen,
+  onVisible,
 })
 </script>
 
