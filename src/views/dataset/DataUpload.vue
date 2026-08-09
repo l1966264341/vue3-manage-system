@@ -1,8 +1,8 @@
 <!-- AI写的，不太熟 -->
 <script setup>
 import { ref, computed } from 'vue'
-import { useDatasetStore } from '@/stores'
-import { UploadFilled } from '@element-plus/icons-vue'
+import { createArticleSampleCsv, useDatasetStore } from '@/stores'
+import { Download, UploadFilled } from '@element-plus/icons-vue'
 
 const datasetStore = useDatasetStore()
 
@@ -12,6 +12,26 @@ const tableData = computed(() => datasetStore.rows)
 const tableFields = computed(() => datasetStore.fields)
 
 // 解析 CSV 文本
+const parseCSVLine = line => {
+  const result = []
+  let current = ''
+  let isInQuotes = false
+
+  for (const char of line) {
+    if (char === '"') {
+      isInQuotes = !isInQuotes
+    } else if (char === ',' && !isInQuotes) {
+      result.push(current.trim())
+      current = ''
+    } else {
+      current += char
+    }
+  }
+
+  result.push(current.trim())
+  return result
+}
+
 const parseCSV = text => {
   const lines = text.trim().split(/\r?\n/)
   if (lines.length < 2) {
@@ -19,13 +39,13 @@ const parseCSV = text => {
     return { header: [], data: [] }
   }
   // 解析表头
-  const header = lines[0].split(',').map(h => h.trim())
+  const header = parseCSVLine(lines[0])
   // 解析数据行
   const data = lines.slice(1).map(line => {
-    const values = line.split(',').map(v => v.trim())
+    const values = parseCSVLine(line)
     const row = {}
-    header.forEach((h, i) => {
-      row[h] = values[i] || ''
+    header.forEach((field, index) => {
+      row[field] = values[index] || ''
     })
     return row
   })
@@ -56,9 +76,31 @@ const handleChange = file => {
 
     // 存入 Pinia
     datasetStore.setDataset(rawFile.name, header, data)
-    ElMessage.success(`成功导入 ${data.length} 条数据`)
+    ElMessage.success(`成功导入 ${data.length} 条文章数据`)
+  }
+  reader.onerror = () => {
+    ElMessage.error('文件读取失败，请重新选择 CSV 文件')
   }
   reader.readAsText(rawFile)
+}
+
+// 下载本地模拟数据
+const handleDownloadSample = () => {
+  const blob = new Blob([`\uFEFF${createArticleSampleCsv()}`], {
+    type: 'text/csv;charset=utf-8',
+  })
+  const url = URL.createObjectURL(blob)
+  const link = document.createElement('a')
+  link.href = url
+  link.download = 'sample.csv'
+  link.click()
+  URL.revokeObjectURL(url)
+}
+
+// 加载本地模拟数据
+const handleLoadSample = () => {
+  datasetStore.loadArticleSample()
+  ElMessage.success('已加载文章模拟数据')
 }
 
 // 清空数据
@@ -77,12 +119,26 @@ const pagedData = computed(() => {
 </script>
 
 <template>
-  <div class="data-upload">
+  <main class="data-upload">
     <!-- 上传区域 -->
     <el-card shadow="hover" v-if="!datasetStore.hasData">
       <template #header>
-        <span>数据上传</span>
+        <span>文章数据上传</span>
       </template>
+
+      <section class="sample-actions">
+        <el-button
+          type="primary"
+          :icon="Download"
+          @click="handleDownloadSample"
+        >
+          下载文章模拟数据
+        </el-button>
+        <el-button type="success" @click="handleLoadSample">
+          直接加载模拟数据
+        </el-button>
+      </section>
+
       <el-upload
         drag
         accept=".csv"
@@ -91,55 +147,56 @@ const pagedData = computed(() => {
         :on-change="handleChange"
       >
         <el-icon class="el-icon--upload"><UploadFilled /></el-icon>
-        <div class="el-upload__text">
-          拖拽 CSV 文件到此处，或<em>点击上传</em>
-        </div>
+        <p class="el-upload__text">拖拽 CSV 文件到此处，或 <em>点击上传</em></p>
         <template #tip>
-          <div class="el-upload__tip">
-            只支持 .csv 格式文件，文件大小不超过 10MB
-          </div>
+          <p class="el-upload__tip">
+            推荐字段：标题、分类、状态、发布时间、浏览量、评论数、点赞数、收藏数、作者
+          </p>
         </template>
       </el-upload>
     </el-card>
 
     <!-- 数据概览 -->
-    <div v-else>
+    <section v-else>
       <!-- 概览卡片 -->
       <el-row :gutter="16" class="stat-cards">
         <el-col :span="6">
           <el-card shadow="hover">
-            <div class="card-item">
-              <p class="card-num">{{ datasetStore.rowCount }}</p>
-              <p class="card-label">数据条数</p>
-            </div>
+            <article class="card-item">
+              <p class="card-num">
+                {{ datasetStore.articleOverview.articleCount }}
+              </p>
+              <p class="card-label">文章数量</p>
+            </article>
           </el-card>
         </el-col>
         <el-col :span="6">
           <el-card shadow="hover">
-            <div class="card-item">
-              <p class="card-num">{{ datasetStore.fieldCount }}</p>
-              <p class="card-label">字段个数</p>
-            </div>
+            <article class="card-item">
+              <p class="card-num">{{ datasetStore.articleOverview.views }}</p>
+              <p class="card-label">总浏览量</p>
+            </article>
           </el-card>
         </el-col>
         <el-col :span="6">
           <el-card shadow="hover">
-            <div class="card-item">
+            <article class="card-item">
               <p class="card-num">{{ datasetStore.datasetName }}</p>
               <p class="card-label">文件名称</p>
-            </div>
+            </article>
           </el-card>
         </el-col>
         <el-col :span="6">
           <el-card shadow="hover">
-            <div class="card-item">
+            <article class="card-item">
               <el-button
                 type="primary"
                 @click="$router.push('/dataset/visualize')"
-                >去可视化</el-button
               >
+                去可视化
+              </el-button>
               <el-button type="danger" @click="handleClear">清空数据</el-button>
-            </div>
+            </article>
           </el-card>
         </el-col>
       </el-row>
@@ -147,7 +204,7 @@ const pagedData = computed(() => {
       <!-- 数据表格 -->
       <el-card shadow="hover" class="table-card">
         <template #header>
-          <span>数据预览</span>
+          <span>文章数据预览</span>
         </template>
         <el-table
           :data="pagedData"
@@ -169,17 +226,22 @@ const pagedData = computed(() => {
         <el-pagination
           v-model:current-page="currentPage"
           v-model:page-size="pageSize"
-          :page-sizes="[10, 20, 50, 100]"
+          :page-sizes="[3, 5, 10, 20]"
           :total="datasetStore.rowCount"
           layout="total, sizes, prev, pager, next, jumper"
           class="pagination"
         />
       </el-card>
-    </div>
-  </div>
+    </section>
+  </main>
 </template>
 
 <style scoped>
+.sample-actions {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 18px;
+}
 .stat-cards {
   margin-bottom: 20px;
 }
@@ -191,32 +253,31 @@ const pagedData = computed(() => {
   width: 100%;
 }
 .card-item {
-  overflow: hidden;
-  text-align: center;
   display: flex;
   flex-direction: column;
+  gap: 10px;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  overflow: hidden;
+  text-align: center;
 }
 .card-num {
-  font-size: 24px;
-  font-weight: bold;
   margin: 0;
   color: #409eff;
+  font-size: 24px;
+  font-weight: bold;
   word-break: break-all;
 }
 .card-label {
-  font-size: 14px;
-  color: #909399;
   margin: 8px 0 0 0;
+  color: #909399;
+  font-size: 14px;
 }
-
 .table-card {
   margin-top: 0;
 }
 .pagination {
-  margin-top: 16px;
   justify-content: flex-end;
+  margin-top: 16px;
 }
 </style>

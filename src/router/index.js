@@ -41,13 +41,19 @@ const router = createRouter({
         },
         // 数据集展示
         {
-          path: '/dataset',
+          path: '/dataset/demo',
           component: () => import('@/views/dataset/DataDisplay.vue'),
         },
         // 数据集可视化
         {
           path: '/dataset/visualize',
           component: () => import('@/views/dataset/DataVisualize.vue'),
+          meta: { keepAlive: true },
+        },
+        // AI 智能分析
+        {
+          path: '/dataset/insight',
+          component: () => import('@/views/dataset/DataInsight.vue'),
         },
         // 数据集上传
         {
@@ -65,7 +71,8 @@ const router = createRouter({
 
 // 导航守卫
 import { useUserStore } from '@/stores'
-router.beforeEach((to, from) => {
+
+router.beforeEach(to => {
   const userStore = useUserStore()
   if (!userStore.token && to.path !== '/login') {
     ElMessage.error('访问首页失败，请先登录')

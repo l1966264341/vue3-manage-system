@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:ai": "run-p dev ai:proxy",
+    "ai:proxy": "node scripts/ai-proxy.mjs",
     "build": "vite build",
     "preview": "vite preview",
     "lint": "run-s lint:*",

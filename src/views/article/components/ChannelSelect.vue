@@ -2,6 +2,9 @@
 import { articleGetChannelService } from '@/api/article'
 import { ref } from 'vue'
 
+// 分类数据
+const channelList = ref([])
+
 // 接收v-model传入的modelValue (传进来的是cate_id)
 defineProps({
   modelValue: {
@@ -14,9 +17,7 @@ defineProps({
 // 传出modelValue
 const emit = defineEmits(['update:modelValue'])
 
-// 分类数据
-const channelList = ref([])
-// 获取下拉列表数据
+// 获取下拉列表数据 - 文章分类
 const getChannelList = async () => {
   const res = await articleGetChannelService()
   channelList.value = res.data.data
