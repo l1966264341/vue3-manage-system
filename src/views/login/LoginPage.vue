@@ -1,6 +1,6 @@
 <script setup>
 // Vue 核心
-import { ref, watch } from 'vue'
+import { nextTick, ref, watch } from 'vue'
 // API 服务
 import { userRegisterService, userLoginService } from '@/api/user'
 // 路由与状态管理
@@ -21,6 +21,13 @@ const formModel = ref({
   repassword: '',
 })
 // 表单校验规则
+const repwdValidator = (rule, value, callback) => {
+  if (value !== formModel.value.password) {
+    return callback(new Error('两次输入的密码不一致'))
+  } else {
+    return callback()
+  }
+}
 const rules = {
   username: [
     // 非空校验
@@ -32,18 +39,16 @@ const rules = {
     // 非空
     { required: true, message: '密码不能为空', trigger: 'blur' },
     // 正则校验：长度为6-15的非空字符串   \S 非空字符
-    { pattern: /^\S{6,15}$/, message: '必须为长度为6-15的非空字符串', trigger: 'blur' },
+    {
+      pattern: /^\S{6,15}$/,
+      message: '必须为长度为6-15的非空字符串',
+      trigger: 'blur',
+    },
   ],
   repassword: [
     // 自定义校验  确认密码
     {
-      validator: (rule, value, callback) => {
-        if (value !== formModel.value.password) {
-          callback(new Error('两次输入的密码不一致'))
-        } else {
-          callback()
-        }
-      },
+      validator: repwdValidator,
       trigger: 'blur',
     },
   ],
@@ -52,20 +57,19 @@ const rules = {
 const validateBeforeRegister = async () => {
   await form.value.validate()
   await userRegisterService(formModel.value)
-  // alert('注册成功')
   ElMessage.success('注册成功')
   isRegister.value = false
 }
 
 // 页面切换清空要校验的字符
-watch(isRegister, () => {
+const clearForm = () => {
   formModel.value = { username: '', password: '', repassword: '' }
-})
+}
+watch(isRegister, clearForm)
 
-// 登录前预校验&登录成功存token
+// 登录成功存token
 const userStore = useUserStore()
-const validateBeforeLogin = async () => {
-  await form.value.validate()
+const toLogin = async () => {
   const res = await userLoginService(formModel.value)
   // console.log(res)
   // console.log(res.data.token)
@@ -75,17 +79,20 @@ const validateBeforeLogin = async () => {
   router.push('/')
 }
 
+// 登录前预校验
+const validateBeforeLogin = async () => {
+  await form.value.validate()
+  toLogin()
+}
+
 // 用作者账号一键登录
 const developerLogin = async () => {
   formModel.value = {
     username: '1966264341',
     password: '123456',
   }
-  const res = await userLoginService(formModel.value)
-  userStore.setToken(res.data.token)
-  ElMessage.success(res.data.message)
-  // 跳转到首页
-  router.push('/')
+  await nextTick()
+  await validateBeforeLogin()
 }
 </script>
 
@@ -143,14 +150,24 @@ const developerLogin = async () => {
           </el-button>
         </el-form-item>
         <el-form-item class="flex">
-          <el-link type="info" :underline="false" @click="isRegister = false"> ← 返回 </el-link>
+          <el-link type="info" :underline="false" @click="isRegister = false">
+            ← 返回
+          </el-link>
         </el-form-item>
       </el-form>
       <!-- 登录 -->
-      <el-form :model="formModel" :rules="rules" ref="form" size="large" autocomplete="off" v-else>
+      <el-form
+        :model="formModel"
+        :rules="rules"
+        ref="form"
+        size="large"
+        autocomplete="off"
+        v-else
+      >
         <el-form-item>
           <h1>登录</h1>
         </el-form-item>
+        <!-- 用户名 -->
         <el-form-item prop="username">
           <el-input
             v-model="formModel.username"
@@ -158,6 +175,7 @@ const developerLogin = async () => {
             placeholder="请输入用户名"
           ></el-input>
         </el-form-item>
+        <!-- 密码 -->
         <el-form-item prop="password">
           <el-input
             v-model="formModel.password"
@@ -168,24 +186,37 @@ const developerLogin = async () => {
             @keyup.enter="validateBeforeLogin"
           ></el-input>
         </el-form-item>
+        <!-- 忘记密码（未做） -->
         <el-form-item class="flex">
           <div class="flex">
             <!-- <el-checkbox>记住我</el-checkbox> -->
             <el-link type="primary" :underline="false">忘记密码？</el-link>
           </div>
         </el-form-item>
+        <!-- 登录 -->
         <el-form-item>
-          <el-button @click="validateBeforeLogin" class="button" type="primary" auto-insert-space
+          <el-button
+            @click="validateBeforeLogin"
+            class="button"
+            type="primary"
+            auto-insert-space
             >登录</el-button
           >
         </el-form-item>
+        <!-- 作者账号一键登录 -->
         <el-form-item>
-          <el-button @click="developerLogin" class="button" type="primary" auto-insert-space
+          <el-button
+            @click="developerLogin"
+            class="button"
+            type="primary"
+            auto-insert-space
             >使用作者账号一键登录</el-button
           >
         </el-form-item>
         <el-form-item class="flex">
-          <el-link type="info" :underline="false" @click="isRegister = true"> 注册 → </el-link>
+          <el-link type="info" :underline="false" @click="isRegister = true">
+            注册 →
+          </el-link>
         </el-form-item>
       </el-form>
     </el-col>
@@ -197,9 +228,7 @@ const developerLogin = async () => {
   height: 100vh;
   background-color: #fff;
   .bg {
-    background:
-      url('@/assets/logo2.png') no-repeat 60% center / 240px auto,
-      url('@/assets/login_bg.jpg') no-repeat center / cover;
+    background: url('@/assets/vue.png') no-repeat center / cover;
     border-radius: 0 20px 20px 0;
   }
   .form {

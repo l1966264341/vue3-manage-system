@@ -1,3 +1,4 @@
+<!-- 个人中心相关的东西都是AI搓的，不过很早之前都有去理解 -->
 <script setup>
 import { ref } from 'vue'
 import { Plus, Upload } from '@element-plus/icons-vue'
@@ -25,7 +26,8 @@ const onUpdateAvatar = async () => {
 </script>
 
 <template>
-  <page-container title="更换头像">
+  <PageContainer>
+    <template #title>更换头像</template>
     <el-row>
       <el-col :span="12">
         <el-upload
@@ -47,12 +49,17 @@ const onUpdateAvatar = async () => {
         >
           选择图片
         </el-button>
-        <el-button @click="onUpdateAvatar" type="success" :icon="Upload" size="large">
+        <el-button
+          @click="onUpdateAvatar"
+          type="success"
+          :icon="Upload"
+          size="large"
+        >
           上传头像
         </el-button>
       </el-col>
     </el-row>
-  </page-container>
+  </PageContainer>
 </template>
 
 <style lang="scss" scoped>

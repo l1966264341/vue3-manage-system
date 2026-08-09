@@ -5,7 +5,7 @@
       <div class="header">
         <!-- 文章标题 -->
         <slot name="title"></slot>
-        <!-- 按钮 -->
+        <!-- 添加按钮 -->
         <slot name="extra"></slot>
       </div>
     </template>
