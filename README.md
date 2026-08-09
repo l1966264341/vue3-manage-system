@@ -42,11 +42,11 @@ npm run dev:ai
 
 文章编辑：
 
-<img title="" src="./public/readme1.png" alt="readme1.png" width="591">
+![readme1.png](./public/readme1.png)
 
 数据可视化：
 
-<img title="" src="./public/readme2.png" alt="readme2.png" width="595">
+![readme2.png](./public/readme2.png)
 
 智能分析：
 
