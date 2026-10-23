@@ -1,0 +1,187 @@
+{
+  "datasetName": "sample.csv",
+  "overview": {
+    "articleCount": 14,
+    "views": 23050,
+    "comments": 1116,
+    "likes": 4317,
+    "collects": 1647,
+    "avgViews": 1646
+  },
+  "categories": [
+    {
+      "name": "前端",
+      "articleCount": 5,
+      "views": 6220,
+      "comments": 263,
+      "likes": 1065,
+      "collects": 379
+    },
+    {
+      "name": "数据可视化",
+      "articleCount": 3,
+      "views": 5990,
+      "comments": 308,
+      "likes": 1162,
+      "collects": 446
+    },
+    {
+      "name": "AI应用",
+      "articleCount": 2,
+      "views": 5800,
+      "comments": 346,
+      "likes": 1221,
+      "collects": 519
+    },
+    {
+      "name": "工程化",
+      "articleCount": 3,
+      "views": 4050,
+      "comments": 157,
+      "likes": 686,
+      "collects": 240
+    },
+    {
+      "name": "求职复盘",
+      "articleCount": 1,
+      "views": 990,
+      "comments": 42,
+      "likes": 183,
+      "collects": 63
+    }
+  ],
+  "statuses": [
+    {
+      "name": "已发布",
+      "value": 8
+    },
+    {
+      "name": "草稿",
+      "value": 3
+    },
+    {
+      "name": "审核中",
+      "value": 2
+    },
+    {
+      "name": "已下架",
+      "value": 1
+    }
+  ],
+  "monthlyTrend": [
+    {
+      "month": "2026-01",
+      "publishCount": 2,
+      "views": 3280,
+      "comments": 150
+    },
+    {
+      "month": "2026-02",
+      "publishCount": 2,
+      "views": 2240,
+      "comments": 87
+    },
+    {
+      "month": "2026-03",
+      "publishCount": 1,
+      "views": 920,
+      "comments": 38
+    },
+    {
+      "month": "2026-04",
+      "publishCount": 2,
+      "views": 4180,
+      "comments": 205
+    },
+    {
+      "month": "2026-05",
+      "publishCount": 2,
+      "views": 3860,
+      "comments": 207
+    },
+    {
+      "month": "2026-06",
+      "publishCount": 2,
+      "views": 2100,
+      "comments": 72
+    },
+    {
+      "month": "2026-07",
+      "publishCount": 2,
+      "views": 5480,
+      "comments": 315
+    },
+    {
+      "month": "2026-08",
+      "publishCount": 1,
+      "views": 990,
+      "comments": 42
+    }
+  ],
+  "topArticles": [
+    {
+      "title": "AI提示词如何服务前端项目",
+      "category": "AI应用",
+      "views": 3120,
+      "comments": 188,
+      "likes": 689,
+      "collects": 288
+    },
+    {
+      "title": "AI生成文章运营洞察",
+      "category": "AI应用",
+      "views": 2680,
+      "comments": 158,
+      "likes": 532,
+      "collects": 231
+    },
+    {
+      "title": "ECharts文章数据看板",
+      "category": "数据可视化",
+      "views": 2450,
+      "comments": 132,
+      "likes": 486,
+      "collects": 196
+    },
+    {
+      "title": "可视化图表交互设计",
+      "category": "数据可视化",
+      "views": 2360,
+      "comments": 127,
+      "likes": 461,
+      "collects": 174
+    },
+    {
+      "title": "Vue3后台管理系统从0到1",
+      "category": "前端",
+      "views": 1860,
+      "comments": 92,
+      "likes": 338,
+      "collects": 126
+    },
+    {
+      "title": "路由守卫访问控制设计",
+      "category": "工程化",
+      "views": 1730,
+      "comments": 73,
+      "likes": 318,
+      "collects": 118
+    },
+    {
+      "title": "Axios拦截器和错误处理",
+      "category": "工程化",
+      "views": 1560,
+      "comments": 66,
+      "likes": 277,
+      "collects": 95
+    },
+    {
+      "title": "Pinia登录态持久化实践",
+      "category": "前端",
+      "views": 1420,
+      "comments": 58,
+      "likes": 251,
+      "collects": 88
+    }
+  ]
+}
