@@ -10,9 +10,10 @@ Vue 3 + Vite + Element Plus + Pinia + Vue Router + Echarts + Axios + Scss
 
 ##### 项目启动方式
 
-先用 `node` 安装依赖：
+先进入项目用 `node` 安装依赖：
 
 ```sh
+cd vue3-manage-system
 npm install
 ```
 

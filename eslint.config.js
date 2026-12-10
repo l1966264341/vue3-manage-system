@@ -24,6 +24,16 @@ export default defineConfig([
     },
   },
 
+  {
+    name: 'node/files',
+    files: ['server/**/*.mjs', 'agent/**/*.mjs', 'scripts/**/*.mjs'],
+    languageOptions: {
+      globals: {
+        ...globals.node,
+      },
+    },
+  },
+
   js.configs.recommended,
   ...pluginVue.configs['flat/essential'],
 

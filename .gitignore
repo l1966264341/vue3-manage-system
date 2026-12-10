@@ -38,5 +38,9 @@ __screenshots__/
 # Vite
 *.timestamp-*-*.mjs
 
+# 本地 AI 服务数据库
+data/*.db
+data/*.db-*
+
 # 个人文件
 /lawnk

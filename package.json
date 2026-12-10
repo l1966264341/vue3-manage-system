@@ -5,8 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "dev:ai": "run-p dev ai:proxy",
-    "ai:proxy": "node scripts/ai-proxy.mjs",
+    "dev:ai": "run-p dev ai:server",
+    "ai:server": "node server/index.mjs",
+    "agent": "node agent/run.mjs",
+    "build:analytics": "node scripts/build-analytics.mjs",
     "build": "vite build",
     "preview": "vite preview",
     "lint": "run-s lint:*",
@@ -18,8 +20,10 @@
     "@element-plus/icons-vue": "^2.3.2",
     "@vueup/vue-quill": "^1.2.0",
     "axios": "^1.13.5",
+    "better-sqlite3": "^13.0.3",
     "echarts": "^6.1.0",
     "element-plus": "^2.13.2",
+    "express": "^5.3.0",
     "pinia": "^3.0.4",
     "vue": "^3.5.27",
     "vue-router": "^5.0.1"
